@@ -14,25 +14,54 @@ import { createUserDto } from './dto/create-user.dto';
 export class UsersController {
   constructor(private readonly userService: UserService) {}
 
-  @Get('/:username')
-  getUser(@Param('username') username: string) {
-    return this.userService.getUser(username);
+  @Post()
+  create(@Body() createUserDto: createUserDto) {
+    return this.userService.create(createUserDto);
   }
 
-  @Post('/')
-  createUser(@Body() body: createUserDto) {
-    return this.userService.createUser(body);
+  @Get()
+  findAll() {
+    return this.userService.findAll();
   }
 
-  @Patch('/:username')
-  updateUser(
-    @Body() body: { username: string; email: string; password: string },
+  @Get(':id')
+  findOne(@Param('id') id: number) {
+    return this.userService.findOne(+id); // +id converts string to number
+  }
+
+  @Patch(':id')
+  update(
+    @Param('id') id: number,
+    @Body()
+    updateData: { username?: string; email?: string; password?: string },
   ) {
-    return this.userService.updateUser(body);
+    return this.userService.update(+id, updateData);
   }
 
-  @Delete('/users/:username')
-  deleteUser(@Param('username') username: string) {
-    return this.userService.deleteUser(username);
+  @Delete(':id')
+  remove(@Param('id') id: number) {
+    return this.userService.remove(+id);
   }
+
+  // @Get('/:username')
+  // getUser(@Param('username') username: string) {
+  //   return this.userService.getUser(username);
+  // }
+
+  // @Post('/')
+  // createUser(@Body() body: createUserDto) {
+  //   return this.userService.createUser(body);
+  // }
+
+  // @Patch('/:username')
+  // updateUser(
+  //   @Body() body: { username: string; email: string; password: string },
+  // ) {
+  //   return this.userService.updateUser(body);
+  // }
+
+  // @Delete('/users/:username')
+  // deleteUser(@Param('username') username: string) {
+  //   return this.userService.deleteUser(username);
+  // }
 }
